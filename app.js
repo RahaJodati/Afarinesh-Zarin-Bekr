@@ -12,7 +12,7 @@ function notify(msg){const t=document.createElement('div');t.className='toast';t
 function artCard(a,shop=false){return `<article class="art-card"><a href="artwork.html?id=${a.id}" aria-label="مشاهده ${safe(a.title)}"><div class="art-image"><img src="${a.image}" alt="${safe(a.title)}" loading="lazy" decoding="async" width="${a.width}" height="${a.height}"></div><div class="art-meta"><div><h3>${safe(a.title)}</h3><small>${safe(a.category)}${shop?' · قیمت با استعلام':''}</small></div><span class="view-label">مشاهده</span></div></a>${shop?`<button class="chip" data-add="${a.id}">استعلام و سفارش</button>`:''}</article>`}
 function eventCard(e){const img=e.photos?.[0]?.[0],src=MEDIA[img];return `<article class="event-card"><a href="exhibition.html?id=${e.id}">${src?`<img src="${src}" alt="${safe(e.title)}" loading="lazy">`:`<div class="event-img-placeholder">${safe(e.place)}</div>`}</a><div class="event-body"><span class="date">${safe(e.date)}</span><h3><a href="exhibition.html?id=${e.id}">${safe(e.title)}</a></h3><p>${safe(e.place)}</p><a class="text-link" href="exhibition.html?id=${e.id}">جزئیات نمایشگاه</a></div></article>`}
 function photoCard([id,label]){const src=MEDIA[id];return src?`<figure><button data-zoom="${src}" data-caption="${safe(label)}" aria-label="بزرگنمایی ${safe(label)}"><img src="${src}" alt="${safe(label)}" loading="lazy"></button><figcaption>${safe(label)}</figcaption></figure>`:''}
-function videoCard([id,title]){return `<article class="video-card"><video controls preload="none" playsinline poster="assets/events/${id}.jpg" aria-label="${safe(title)}"><source src="assets/events/${id}.mp4" type="video/mp4"></video><h3>${safe(title)}</h3></article>`}
+function videoCard([id,title]){return `<article class="video-card"><video controls preload="none" playsinline poster="${id}.jpg" aria-label="${safe(title)}"><source src="${id}.mp4" type="video/mp4"></video><h3>${safe(title)}</h3></article>`}
 function shortlist(){try{return JSON.parse(localStorage.getItem('bekr-cart')||'[]').filter(id=>byId(id))}catch{return []}}
 function putList(ids){try{localStorage.setItem('bekr-cart',JSON.stringify(ids))}catch{}updateCount()}
 function updateCount(){const c=$('#cart-count');if(c)c.textContent=fa(shortlist().length)}
@@ -83,7 +83,7 @@ if(page==='education')prepareForm($('#message-form'),'course');
  }
  const canonical=document.createElement('link');canonical.rel='canonical';canonical.href=url.href;document.head.append(canonical);
  const tag=document.createElement('meta');tag.setAttribute('property','og:url');tag.content=url.href;document.head.append(tag);
- const image=artwork?.image||MEDIA[event?.photos?.[0]?.[0]]||'assets/logo.webp';
+ const image=artwork?.image||MEDIA[event?.photos?.[0]?.[0]]||'logo.webp';
  $('[property="og:image"]').content=new URL(image,location.href).href;
  const ld=$('script[type="application/ld+json"]'), data=JSON.parse(ld.textContent);
  data.url=url.href;
@@ -91,7 +91,7 @@ if(page==='education')prepareForm($('#message-form'),'course');
    const desc=artwork ? item.title+'، از مجموعه '+item.category+'، معرق ساقه گندم مینا آندیده، شناسه BEKR-'+String(item.id).padStart(3,'0') : [item.desc,item.place,item.date].join(' · ');
    $('[name="description"]').content=$('[property="og:description"]').content=desc;
    $('[property="og:title"]').content=document.title;
-   if(image!=='assets/logo.webp')$('[property="og:image:alt"]').content=item.title;
+   if(image!=='logo.webp')$('[property="og:image:alt"]').content=item.title;
    data.name=document.title;data.description=desc;
    data.mainEntity=artwork ? {'@type':'VisualArtwork',name:item.title,image,creator:data.about,artMedium:'ساقه گندم',identifier:'BEKR-'+String(item.id).padStart(3,'0')} : {'@type':'ImageGallery',name:item.title,description:desc,image:item.photos.map(([id])=>MEDIA[id])};
  }
